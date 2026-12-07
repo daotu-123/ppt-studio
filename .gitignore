@@ -1,0 +1,26 @@
+# Machine-local paths
+local_paths.json
+
+# Workspaces and generated decks
+workspaces/
+*.pptx
+*.zip
+preview/
+deliver/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local env
+.env
+.env.*

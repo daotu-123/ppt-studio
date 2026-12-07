@@ -1,0 +1,130 @@
+{
+  "meta": {
+    "title": "{{TITLE}}",
+    "audience": "{{AUDIENCE}}",
+    "occasion": "{{OCCASION}}",
+    "language": "zh-CN",
+    "deliverable": "editable-pptx",
+    "page_count": 6
+  },
+  "visual": {
+    "system_id": "V11",
+    "theme": "paper-editorial / warm paper + ink + purple accent",
+    "motion_rhythm": "waves",
+    "transition": "fade 0.5"
+  },
+  "pages": [
+    {
+      "id": "P01",
+      "role": "cover",
+      "claim": "{{CLAIM_01}}",
+      "evidence": ["F01"],
+      "anchor": "左侧标题 + 右侧深色参数面板",
+      "layout": "cover-split",
+      "motion": "waves",
+      "notes": "",
+      "content": {
+        "eyebrow": "{{EYEBROW}}",
+        "title": "{{TITLE_LINE_1}}\n{{TITLE_LINE_2}}",
+        "subtitle": "{{SUBTITLE}}",
+        "meta": "{{META}}",
+        "metrics": [
+          {"value": "4", "label": "阶段"},
+          {"value": "2", "label": "闸门"},
+          {"value": "1", "label": "条流水线"}
+        ]
+      }
+    },
+    {
+      "id": "P02",
+      "role": "thesis",
+      "claim": "{{CLAIM_02}}",
+      "evidence": ["F01"],
+      "anchor": "三行能力：理解 / 制作 / 检查",
+      "layout": "statement-rows",
+      "motion": "waves",
+      "notes": "",
+      "content": {
+        "eyebrow": "THESIS",
+        "title": "{{CLAIM_02}}",
+        "rows": [
+          {"num": "01", "title": "理解", "body": "先定受众、场合、主线，再谈页。"},
+          {"num": "02", "title": "制作", "body": "先出两页样张，确认后再铺全量。"},
+          {"num": "03", "title": "检查", "body": "结构、证据、溢出，一项都不能省。"}
+        ]
+      }
+    },
+    {
+      "id": "P03",
+      "role": "architecture",
+      "claim": "{{CLAIM_03}}",
+      "evidence": ["F02"],
+      "anchor": "三列：导演 / 视觉 / 引擎",
+      "layout": "architecture-cols",
+      "motion": "waves",
+      "notes": "",
+      "content": {
+        "eyebrow": "ARCHITECTURE",
+        "title": "{{CLAIM_03}}",
+        "columns": [
+          {"tag": "DIRECTOR", "title": "质量与路由", "body": "结构、证据、十道硬闸门。"},
+          {"tag": "EFFECT", "title": "视觉与动效", "body": "视觉系统、效果模块、视觉 QA。"},
+          {"tag": "ENGINE", "title": "可编辑 PPTX", "body": "原生版式、模板、成品导出。"}
+        ]
+      }
+    },
+    {
+      "id": "P04",
+      "role": "flow",
+      "claim": "{{CLAIM_04}}",
+      "evidence": ["F03"],
+      "anchor": "五步：init / ingest / plan / build / qa",
+      "layout": "flow-steps",
+      "motion": "waves",
+      "notes": "",
+      "content": {
+        "eyebrow": "FLOW",
+        "title": "{{CLAIM_04}}",
+        "steps": [
+          {"num": "01", "title": "init", "body": "建工作区"},
+          {"num": "02", "title": "ingest", "body": "收材料"},
+          {"num": "03", "title": "plan", "body": "定故事板"},
+          {"num": "04", "title": "build", "body": "出 PPTX"},
+          {"num": "05", "title": "qa", "body": "过检查"}
+        ]
+      }
+    },
+    {
+      "id": "P05",
+      "role": "compare",
+      "claim": "{{CLAIM_05}}",
+      "evidence": ["F04"],
+      "anchor": "左右对比：一次生成 vs 一条流水线",
+      "layout": "compare-two",
+      "motion": "waves",
+      "notes": "",
+      "content": {
+        "eyebrow": "COMPARE",
+        "title": "{{CLAIM_05}}",
+        "left": {"value": "1", "label": "次生成"},
+        "right": {"value": "4", "label": "段流水线"},
+        "note": "生成只是中间一步；理解、选材、检查决定能不能交付。"
+      }
+    },
+    {
+      "id": "P06",
+      "role": "closing",
+      "claim": "{{CLAIM_06}}",
+      "evidence": [],
+      "anchor": "一句结论 + 三个标签",
+      "layout": "closing",
+      "motion": "waves",
+      "notes": "",
+      "content": {
+        "eyebrow": "CLOSING",
+        "title": "{{CLAIM_06}}",
+        "chips": ["可编辑", "有证据", "过检查"]
+      }
+    }
+  ]
+}
