@@ -120,8 +120,8 @@ def top_meta(slide, left, right, dark=False):
     add_text(slide, 8.3, 0.38, 4.3, 0.22, right, 8, c, MONO, align=PP_ALIGN.RIGHT, spacing=100)
 
 
-def page_no(slide, n, dark=False, y=7.08):
-    add_text(slide, 12.15, y, 0.45, 0.2, f"{n:02d}", 8, DARK_MUTED if dark else MUTED,
+def page_no(slide, n, dark=False, y=7.08, x=12.15):
+    add_text(slide, x, y, 0.45, 0.2, f"{n:02d}", 8, DARK_MUTED if dark else MUTED,
              MONO, align=PP_ALIGN.RIGHT)
 
 
@@ -170,7 +170,7 @@ def layout_cover_split(slide, page, meta):
     ]), 9.43, 1.55, 3.42, gap=1.55)
     if c.get("panel_note"):
         add_text(slide, 9.43, 5.98, 3.42, 0.22, c["panel_note"], 8, DARK_MUTED, SANS)
-    page_no(slide, int(page.get("id", "P01")[1:]), dark=True, y=6.58)
+    page_no(slide, int(page.get("id", "P01")[1:]), dark=True, y=6.58, x=12.4)
 
 
 def layout_statement_rows(slide, page, meta):
