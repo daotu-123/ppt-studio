@@ -55,7 +55,7 @@ python scripts/pptflow.py pack  --workspace ./workspaces/demo
 ## Gates
 
 - **G1 storyboard**: page order, one claim per page, F-id evidence, visual anchor. No page building before sign-off.
-- **G2 sample**: cover plus one content page. Confirm type, whitespace, hierarchy and color before building the full deck.
+- **G2 sample**: cover plus one content page. Confirm type, whitespace, hierarchy and color, and run a worst-case data pressure test before building the full deck.
 
 Only explicit user approval counts. Internal QA, the model's own taste, or “continue” do not set a gate. `pack` does not sign gates for you.
 
@@ -65,9 +65,9 @@ Only explicit user approval counts. Internal QA, the model's own taste, or “co
 |---|---|---|
 | `deck_lint` | `ppt-director` | Structure, evidence, page count, motion rhythm |
 | `deck_intake` | `ppt-effect-studio` | Slides, shapes, text, placeholders |
-| `qa_inspect` | this repo | Empty slides, repeated titles, estimated text overflow, images |
+| `qa_inspect` | this repo | Empty slides, repeated titles, estimated text overflow, text-box overlap/off-slide, explicit orphans, duplicate labels, images |
 
-Missing optional checkers are reported as warnings, not silently treated as passes. `qa_inspect` estimates text only; export full-page PNGs and inspect for overlap, orphans and column imbalance before packing.
+Missing optional checkers are reported as warnings, not silently treated as passes. `qa_inspect`'s layout checks are deterministic: they catch text-box overlap, off-slide text, explicit orphans and duplicate labels, but not auto-wrapped orphans, column imbalance or text covering images. Export full-page PNGs and inspect before packing.
 
 ## Paths
 

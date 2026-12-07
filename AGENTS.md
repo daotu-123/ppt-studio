@@ -5,9 +5,11 @@ Repository-specific instructions for coding agents. Read this before changing be
 ## Read first
 
 1. `SKILL.md` — the user-facing contract and hard rules.
-2. `references/01-workflow.md` — four stages and their exit conditions.
-3. `references/02-workspace.md` — `run.json` and `deck.json` shapes.
-4. `references/04-quality-gates.md` — what `qa` and `pack` enforce.
+2. `DESIGN.md` — type, layout, color, motion and copy rules for the native renderer.
+3. `references/01-workflow.md` — four stages and their exit conditions.
+4. `references/02-workspace.md` — `run.json` and `deck.json` shapes.
+5. `references/04-quality-gates.md` — what `qa` and `pack` enforce.
+6. `references/05-design-review.md` — G2 and pre-delivery design review.
 
 ## Non-negotiables
 
@@ -31,6 +33,7 @@ Run before committing:
 
 ```bash
 python -m compileall -q scripts
+python tests/test_qa_design.py
 python tests/smoke_test.py
 python scripts/pptflow.py --version
 ```

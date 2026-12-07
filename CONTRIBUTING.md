@@ -5,6 +5,7 @@
 ```bash
 python -m pip install python-pptx
 python -m compileall -q scripts
+python tests/test_qa_design.py
 python tests/smoke_test.py
 python scripts/pptflow.py --version
 ```

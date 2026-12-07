@@ -52,13 +52,14 @@
 
 1. 写 `deck.json`：meta、visual、pages；每页 `content` 放该版式需要的文字/数字。
 2. 先 `build --sample` 只出封面 + 一张内容页（G2）。
-3. 用户确认字体、留白、层级、色彩后，再 `build --engine native` 铺全量。
+3. 用户确认字体、留白、层级、色彩，并跑完最坏情况压力测试后，再 `build --engine native` 铺全量。
 4. 需要更强视觉时，按 `03-engines.md` 路由到 `ppt-effect-studio` / `ppt-master`，成品放回 `deck/`。
 
 **退出条件（G2）**：
 
 - 两页样张在 1600×900 下无裁切、标题不压内容。
 - 一套视觉、一个主节奏；相邻页版式不重复。
+- 长标题、0/1、空字段、长英文至少各试一项，版面仍成立。
 - 用户确认后再铺全量，并把确认记到 `run.json.gates.sample`。
 
 ## 4. 检查

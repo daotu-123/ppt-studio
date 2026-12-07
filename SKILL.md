@@ -1,7 +1,7 @@
 ---
 name: ppt-studio
 description: "One-stop PPT: understand, source, build, QA."
-version: 0.1.0
+version: 0.2.0
 author: daotu-123
 license: MIT
 ---
@@ -31,7 +31,7 @@ license: MIT
 | 检查 | `qa-report.md`、`deliver/*.zip` | 交付前必须通过 |
 
 **G1 故事板**：页序、每页一句主张、证据 F-id、视觉锚点。没确认不动手。
-**G2 样张**：先做封面 + 一张内容页。看字体、留白、层级、色彩。确认后再铺全量。
+**G2 样张**：先做封面 + 一张内容页。看字体、留白、层级、色彩，并做最坏情况压力测试。确认后再铺全量。
 **签收留痕**：G1/G2 的确认落到 `run.json.gates`（或 `qa-report.md`）；没有用户明确说「可以」，不得把 gates 改成 true。内部 QA、口头「继续」都不算签收。
 
 ## 命令
@@ -59,7 +59,7 @@ python scripts/pptflow.py build --workspace <ws> --engine native --sample
 # 6. 用户确认样张后铺全量
 python scripts/pptflow.py build --workspace <ws> --engine native
 
-# 7. 检查
+# 7. 检查（结构、证据、溢出、版式设计）
 python scripts/pptflow.py qa --workspace <ws>
 
 # 7.5 导出全页预览（打包前；需要 PowerPoint + pywin32）
@@ -122,17 +122,31 @@ workspaces/<slug>/
 4. **两个闸门**：故事板没确认、样张没确认，不铺全量。
 5. **不改已发布版本**：`ppt-director` 0.2.3 是对外契约，不在原地改；新能力进 `ppt-studio`。
 6. **检查不过不交付**：`qa` 有 error 就修，别把“看起来还行”当通过。
-7. **预览必看**：`qa` 的溢出检查只是文本估算，查不出形状重叠、压字、孤字；打包前用 `scripts/export_preview.py` 导出 1600×900 全页 PNG，逐页看。
+7. **预览必看**：`qa` 能查文本框重叠、越界、显式孤字、重复标签，但查不出自动换行造成的孤字、分栏视觉不平衡、压住图片；打包前仍要用 `scripts/export_preview.py` 导出 1600×900 全页 PNG，逐页看。
 8. **闸门不代签**：打包前核对 `run.json.gates`；`pack` 不会替你确认用户是否签收。没有明确确认，G1/G2 保持 false。
+
+## 设计评审
+
+做样张前读 `DESIGN.md`，按 `references/05-design-review.md` 走：
+
+1. 写清每页“要让读者记住什么、第一视觉是什么、最坏情况是什么”。
+2. G2 只看封面 + 一张最难的内容页；用 `Before | After | Why` 记录每次视觉修改。
+3. 不改版式，只换数据做压力测试：长标题 ×1.5、0/1、空字段、长英文、大数、少一项。
+4. `qa` 的 design warning 逐条处理；它只是确定性检查，不是设计判断。
+5. 交付前导出全页 PNG，逐页看；G1/G2 仍未签收的，不要打包冒充完成。
+
+规则只记录用户表达过的偏好；不要把自己的审美写成 `DESIGN.md`。新规则先提议，用户点头后再写。
 
 ## 文件
 
+- `DESIGN.md`：视觉规则（字体、版式、色彩、动效、文案、压力测试）。
 - `references/01-workflow.md`：四段流程、每段输入输出、验收。
 - `references/02-workspace.md`：工作区与 `run.json` 字段。
 - `references/03-engines.md`：引擎选择与接力方式。
 - `references/04-quality-gates.md`：lint、intake、溢出检查、打包。
-- `templates/`：brief、fact-ledger、storyboard、deck.json、asset-ledger、qa-report。
+- `references/05-design-review.md`：G2 与交付前的设计评审流程。
+- `templates/`：brief、fact-ledger、storyboard、deck.json、asset-ledger、qa-report、design-review。
 - `scripts/pptflow.py`：CLI。
 - `scripts/native_engine.py`：内置渲染器。
-- `scripts/qa_inspect.py`：PPTX 结构与文字溢出检查。
+- `scripts/qa_inspect.py`：PPTX 结构、文字溢出与版式检查。
 - `scripts/export_preview.py`：PowerPoint COM 导出全页 PNG（系统 Python + pywin32）。

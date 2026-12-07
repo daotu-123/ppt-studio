@@ -11,7 +11,7 @@ PPT Studio 是一个面向 Agent 的 PPT 生产技能：一条流水线，四段
 - **理解**：受众、场合、主线、必含、必避，写成 `brief.md`。
 - **选材**：事实进 `fact-ledger.md`，素材进 `asset-ledger.md`，没有来源就留白。
 - **制作**：先出封面 + 一张内容页，确认视觉后再铺全量。
-- **检查**：结构、证据、页数、占位词、文字溢出，一项都不省。
+- **检查**：结构、证据、页数、占位词、文字溢出、文本框重叠，一项都不省。
 
 它产出可编辑 PPTX，不是图片版，也不是网页版。
 
@@ -125,9 +125,9 @@ initialized → ingested → planned → sourced → built → checked → packe
 |---|---|---|
 | `deck_lint` | `ppt-director` | 结构、证据、页数、动效节奏 |
 | `deck_intake` | `ppt-effect-studio` | 页数、形状、文本、占位词 |
-| `qa_inspect` | 本仓库 | 空页、重复标题、近似文字溢出、图片 |
+| `qa_inspect` | 本仓库 | 空页、重复标题、近似文字溢出、文本框重叠/出界、显式孤字、重复标签、图片 |
 
-`qa_inspect` 只估算文字，查不出文本框压叠、孤字、分栏失衡。打包前用 `scripts/export_preview.py` 导出 1600×900 全页 PNG，人眼过一遍。
+`qa_inspect` 的版式检查是确定性的：能查文本框重叠、越界、显式孤字、重复标签，查不出自动换行造成的孤字、分栏失衡、文字压图。打包前用 `scripts/export_preview.py` 导出 1600×900 全页 PNG，人眼过一遍。
 
 缺少 `deck_lint` / `deck_intake` 时，`qa` 会跳过并记 warning，不会假装通过。
 
@@ -170,10 +170,12 @@ python scripts/export_preview.py \
 ## 文档
 
 - `SKILL.md`：技能入口、硬规则、命令。
+- `DESIGN.md`：字体、版式、色彩、动效、文案与压力测试规则。
 - `references/01-workflow.md`：四段流程与退出条件。
 - `references/02-workspace.md`：工作区、`run.json`、`deck.json` 字段。
 - `references/03-engines.md`：引擎路由与接力。
 - `references/04-quality-gates.md`：检查、渲染复核、打包。
+- `references/05-design-review.md`：G2 与交付前的设计评审。
 
 ## 限制
 

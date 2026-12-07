@@ -25,7 +25,7 @@ workspaces/<slug>/
 {
   "slug": "ppt-studio-intro",
   "title": "PPT Studio 介绍",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created_at": "2026-12-06T23:00:00+08:00",
   "updated_at": "2026-12-06T23:00:00+08:00",
   "status": "initialized",

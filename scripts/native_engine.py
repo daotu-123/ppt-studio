@@ -161,7 +161,7 @@ def layout_cover_split(slide, page, meta):
     add_text(slide, 0.78, 6.62, 7.2, 0.3, c.get("kicker", "可编辑 PPTX · 16:9 · 结构先于装饰"),
              9.5, INK, SANS)
 
-    add_text(slide, 9.43, 0.38, 3.42, 0.22, c.get("panel_label", "AT A GLANCE"), 8,
+    add_text(slide, 9.43, 0.95, 3.42, 0.22, c.get("panel_label", "AT A GLANCE"), 8,
              DARK_MUTED, MONO, bold=True, spacing=100)
     _metrics(slide, c.get("metrics", [
         {"value": "4", "label": "阶段"},

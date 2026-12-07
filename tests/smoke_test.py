@@ -163,8 +163,9 @@ def main() -> int:
 
         run_json = json.loads((ws / "run.json").read_text(encoding="utf-8"))
         assert run_json["status"] == "packed", run_json["status"]
+        assert "版式设计" in (ws / "qa-report.md").read_text(encoding="utf-8")
 
-        zip_path = ws / "deliver" / "smoke-v0.1.0.zip"
+        zip_path = ws / "deliver" / "smoke-v0.2.0.zip"
         assert zip_path.is_file(), zip_path
         with zipfile.ZipFile(zip_path) as z:
             bad = z.testzip()

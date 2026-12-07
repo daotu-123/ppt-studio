@@ -28,8 +28,11 @@ python <ppt-effect-studio>/scripts/deck_intake.py \
 - 页数与 `deck.json` 一致。
 - 每页至少有文字或图片。
 - 文本估算溢出：按字号、框宽、行距估行数，超出框高记 warning。
-- 空标题、重复标题、超长单行记 warning。
-- 图片缺失/损坏记 error。
+- 图片无法读取/格式不支持记 warning。
+- 版式设计（warning）：文本框互相重叠、文字框越出页面、显式换行后只剩标点、`word_wrap=False` 横向裁切、`eyebrow`/`doc_label`/`kicker` 重复。
+- 重复标题记 warning。
+
+版式检查是确定性的，不是渲染：它只能看 PowerPoint 文件里的框和显式换行。自动换行后孤字、图片压字、视觉不平衡仍要导出 PNG 人眼确认。
 
 ### qa 汇总
 
@@ -37,11 +40,11 @@ python <ppt-effect-studio>/scripts/deck_intake.py \
 
 ## 渲染检查（打包前必须）
 
-`qa_inspect` 只估算文字是否超出文本框，查不出：
+`qa_inspect` 能查文本框重叠、越界、显式孤字、重复标签，但仍查不出：
 
-- 文本框互相重叠（典型：底注压住最后一行）；
-- 行末只剩一个标点（孤字）；
-- 分栏视觉不平衡。
+- 自动换行后行末只剩一个标点（PowerPoint 自己换的行，文件里没有记录）；
+- 分栏视觉不平衡、卡片内文字压住图片；
+- 字体替换、字重不对、颜色对比不够。
 
 用 `scripts/export_preview.py` 导出 1600×900 PNG，逐页看：
 

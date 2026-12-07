@@ -500,6 +500,7 @@ def cmd_qa(args) -> int:
     warnings: list[str] = []
     lint_txt = "skipped"
     intake_txt = "skipped"
+    design_txt = "skipped"
 
     if DECK_LINT.exists() and deck.exists() and facts.exists():
         code, out = run_cmd([sys.executable, str(DECK_LINT), str(deck), "--facts", str(facts),
@@ -539,12 +540,16 @@ def cmd_qa(args) -> int:
         rep = inspect(str(pptx), str(deck))
         errors.extend(rep["errors"])
         warnings.extend(rep["warnings"])
-        overflow = "warn" if any("overflow" in w for w in rep["warnings"]) else "ok"
-        media = "ok" if not any("empty slide" in e or "image-only" in w for e in rep["errors"] + rep["warnings"]) else "check"
+        overflow = "warn" if any("overflow" in item for item in rep["warnings"]) else "ok"
+        design_txt = "warn" if any("design:" in item for item in rep["warnings"]) else "ok"
+        media_bad = any("empty slide" in e for e in rep["errors"]) or any(
+            "image-only" in item for item in rep["warnings"])
+        media = "ok" if not media_bad else "check"
         stats = rep["stats"]
     except Exception as exc:
         errors.append(f"qa_inspect failed: {exc}")
         overflow = "unknown"
+        design_txt = "unknown"
         media = "unknown"
         stats = {}
 
@@ -562,6 +567,7 @@ def cmd_qa(args) -> int:
         "LINT": lint_txt,
         "INTAKE": intake_txt,
         "OVERFLOW": overflow,
+        "DESIGN": design_txt,
         "MEDIA": media,
         "ERRORS": err_md,
         "WARNINGS": warn_md,
@@ -596,7 +602,7 @@ def cmd_pack(args) -> int:
     deliver.mkdir(exist_ok=True)
     final_pptx = deliver / pptx.name
     shutil.copy2(pptx, final_pptx)
-    version = str(run.get("version", "0.1.0"))
+    version = str(run.get("version", "0.2.0"))
     zip_path = deliver / f"{slug}-v{version}.zip"
     if zip_path.exists() and not args.force:
         fail(f"zip exists: {zip_path} (use --force)")
@@ -607,7 +613,7 @@ def cmd_pack(args) -> int:
     run.pop("deliver", None)
     save_run(ws, run)
     files = ["brief.md", "fact-ledger.md", "storyboard.md", "asset-ledger.md",
-             "deck.json", "qa-report.md", "run.json", "plan.json", "lint.json", "intake.json"]
+             "deck.json", "qa-report.md", "design-review.md", "run.json", "plan.json", "lint.json", "intake.json"]
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as z:
         for name in files:
             p = ws / name
@@ -652,7 +658,7 @@ def cmd_status(args) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="pptflow", description="One-stop PPT pipeline")
-    p.add_argument("--version", action="version", version="ppt-studio 0.1.0")
+    p.add_argument("--version", action="version", version="ppt-studio 0.2.0")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     q = sub.add_parser("init", help="create a workspace from templates")
@@ -660,7 +666,7 @@ def build_parser() -> argparse.ArgumentParser:
     q.add_argument("--slug")
     q.add_argument("--root")
     q.add_argument("--pages", type=int, default=6)
-    q.add_argument("--version", dest="version", default="0.1.0")
+    q.add_argument("--version", dest="version", default="0.2.0")
     q.add_argument("--engine", default="native", choices=["native", "ppt-master", "ppt-effect-studio", "html"])
     q.add_argument("--audience")
     q.add_argument("--occasion")
